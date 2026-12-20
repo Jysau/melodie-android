@@ -21,9 +21,14 @@ rm -rf out/classes/fr
 java -m jdk.compiler/com.sun.tools.javac.Main -encoding UTF-8 -source 8 -target 8 -bootclasspath "$SDK:$BT/core-lambda-stubs.jar" -d out/classes src/*.java
 java -Xmx1g -cp "$BT/lib/d8.jar" com.android.tools.r8.D8 --min-api 29 --lib "$SDK" --output out/dex $(find out/classes -name '*.class')
 python3 - $ABIS <<'PY'
+from pathlib import Path
 import sys, zipfile
 with zipfile.ZipFile('out/pre.apk', 'a') as apk:
     apk.write('out/dex/classes.dex', 'classes.dex', zipfile.ZIP_DEFLATED)
+    apk.write('LICENSE', 'assets/licenses/LICENSE', zipfile.ZIP_DEFLATED)
+    for notice in sorted(Path('mentions').rglob('*')):
+        if notice.is_file() and not notice.is_symlink() and notice.suffix in ('', '.txt', '.0', '.1'):
+            apk.write(notice, 'assets/licenses/' + notice.as_posix(), zipfile.ZIP_DEFLATED)
     for name in ['modules.zip']+[a+'.zip' for a in sys.argv[1:]]:
         apk.write('out/'+name, 'assets/'+name)
     for abi in sys.argv[1:]:
