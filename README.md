@@ -6,7 +6,13 @@ Transforme un lien SoundCloud ou YouTube en MP3 avec sa pochette. Pour une playl
 
 **Android 10+** · **Java et Rust** · **Interface en français** · **ID3v2.3**
 
-**État du projet** · En développement. L’import complet de certains liens YouTube reste à confirmer. Les tests locaux utilisent des données synthétiques.
+## Installer Mélodie
+
+**[Télécharger Mélodie 1.0.0 pour Android](https://github.com/Jysau/melodie-android/releases/download/v1.0.0/Melodie-v1.0.0.apk)** · [Notes de version](https://github.com/Jysau/melodie-android/releases/tag/v1.0.0) · [Vérifier la signature](SECURITY.md)
+
+Ouvre le fichier APK sur un appareil sous Android 10 ou plus récent. Si une ancienne version de test porte une autre signature, Android bloquera sa mise à jour directe. Sauvegarde tes MP3 et les données à conserver avant toute désinstallation.
+
+L’import complet de certains liens YouTube reste à confirmer. Les tests automatisés utilisent des données synthétiques.
 
 [Compiler](docs/compilation.md) · [Contribuer](CONTRIBUTING.md) · [Signaler un problème](https://github.com/Jysau/melodie-android/issues) · [Sécurité](SECURITY.md)
 
