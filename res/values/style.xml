@@ -1,0 +1,8 @@
+<resources>
+    <style name="Melodie" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#080F1A</item>
+        <item name="android:statusBarColor">#0E1E2A</item>
+        <item name="android:navigationBarColor">#080F1A</item>
+        <item name="android:colorAccent">#80F4D6</item>
+    </style>
+</resources>
