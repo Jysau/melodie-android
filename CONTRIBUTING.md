@@ -30,3 +30,10 @@ Les exemples doivent pouvoir être publiés. Utilise des métadonnées inventée
 ## Examiner une contribution
 
 Reproduire le problème avant de fusionner la correction. Vérifier la lisibilité des champs dans un autre lecteur et conserver la numérotation des playlists si une piste manque. Signaler les limites encore présentes dans le ticket. Lors d’une publication, suivre la [liste des vérifications sur appareil](docs/verification.md).
+
+## Préparer une version
+
+- Vérifier que le nom de version du manifeste correspond au tag Git sans le préfixe `v`. Pour une mise à jour, augmenter aussi le code de version.
+- Compiler la révision retenue et vérifier la signature avec la clé de publication conservée hors de Git. Comparer le certificat à celui de la version précédente.
+- Exécuter les [essais sur appareil](docs/verification.md) et noter ceux qui restent à faire. Préciser les limites connues dans les notes de version.
+- Joindre l’APK signé et son fichier de contrôle SHA-256 à la publication. Retélécharger les fichiers et vérifier leur intégrité en suivant [SECURITY.md](SECURITY.md).
