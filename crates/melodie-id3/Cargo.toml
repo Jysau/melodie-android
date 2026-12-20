@@ -1,0 +1,10 @@
+[package]
+name = "melodie-id3"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Write ID3v2.3 text frames and JPEG front covers without a media framework"
+repository = "https://github.com/Jysau/melodie-android"
+keywords = ["id3", "mp3", "metadata", "audio"]
+categories = ["multimedia::audio"]
+readme = "README.md"
