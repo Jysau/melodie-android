@@ -1,0 +1,44 @@
+# Sorties de compilation et caches
+/out/
+/dependencies/
+/engine/target/
+/crates/*/target/
+*.apk
+*.aab
+*.idsig
+*.so
+*.aar
+*.whl
+__pycache__/
+*.py[cod]
+.venv/
+.gradle/
+.idea/
+local.properties
+.DS_Store
+
+# Clés et configuration privées
+*.p12
+*.pem
+*.jks
+*.keystore
+*.key
+pass
+.env
+.env.*
+credentials.json
+*.token
+
+# Médias importés et captures de test
+*.mp3
+*.mp4
+*.m4a
+*.wav
+*.webm
+*.opus
+*.ogg
+*.flac
+*.part
+*.ytdl
+*.zip
+*.bundle
