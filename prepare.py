@@ -1,7 +1,7 @@
 """Reproducible inputs for the private Android runtime."""
 
 from pathlib import Path
-import io, hashlib, zipfile, subprocess, sys, json
+import io, hashlib, zipfile, subprocess, sys, json, tempfile
 
 D = Path("dependencies")
 D.mkdir(exist_ok=True)
@@ -9,10 +9,23 @@ D.mkdir(exist_ok=True)
 
 def fetch(name, url, sha):
     p = D / name
-    if not p.exists():
-        subprocess.run(["curl", "-fsSL", "--retry", "2", url, "-o", str(p)], check=True)
-    if hashlib.sha256(p.read_bytes()).hexdigest() != sha:
-        raise ValueError(f"Empreinte invalide {name}")
+    def verify(path):
+        with path.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        if digest != sha:
+            raise ValueError(f"Empreinte invalide {name}")
+
+    if p.exists():
+        verify(p)
+    else:
+        # Keep a partial download out of the verified dependency cache.
+        with tempfile.TemporaryDirectory(dir=D) as tmp:
+            candidate = Path(tmp) / name
+            subprocess.run(
+                ["curl", "-fsSL", "--retry", "2", url, "-o", str(candidate)], check=True
+            )
+            verify(candidate)
+            candidate.replace(p)
     return zipfile.ZipFile(p)
 
 
