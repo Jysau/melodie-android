@@ -12,3 +12,20 @@ La branche `main` sert de base pour vérifier les corrections. Le projet est en 
 - Les MP3 exportés et leurs métadonnées sont lisibles depuis les autres applications qui ont accès à ces fichiers. Évite de saisir des informations confidentielles dans les crédits.
 - Les tests utilisent des données synthétiques. Ne fournis aucune clé de publication à une compilation provenant d’une pull request.
 - Les fichiers `out/identity.p12` et `out/pass` doivent rester privés. Toute distribution d’une mise à jour nécessite de vérifier son certificat de signature.
+
+## Vérifier l’APK de la version 1.0.0
+
+Télécharge l’APK et son fichier de contrôle depuis la [publication officielle](https://github.com/Jysau/melodie-android/releases/tag/v1.0.0). Sous Linux avec les outils de compilation Android dans le PATH, place les deux fichiers dans le même dossier puis lance les commandes suivantes.
+
+```bash
+sha256sum -c Melodie-v1.0.0.apk.sha256
+apksigner verify --verbose --print-certs Melodie-v1.0.0.apk
+```
+
+La première commande contrôle le fichier. La seconde doit confirmer la validité de la signature et afficher cette empreinte SHA-256 du certificat de publication.
+
+```text
+72470c183a8b4b5043a771d1ebe960d58e2de13472f8eecdd895fa22ecece6f3
+```
+
+Un APK de test compilé dans GitHub Actions reçoit une signature temporaire. Si le certificat diffère, vérifie la provenance du fichier avant toute installation.
